@@ -1,0 +1,3 @@
+# tsx bundles esbuild, which needs its postinstall script to place a binary.
+allowBuilds:
+  esbuild: true
