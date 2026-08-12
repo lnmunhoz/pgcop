@@ -1,0 +1,34 @@
+{
+  "name": "pgcop",
+  "version": "0.1.0",
+  "description": "Interactive CLI tool for copying PostgreSQL databases",
+  "type": "module",
+  "bin": {
+    "pgcop": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "setup": "./scripts/setup.sh",
+    "test": "tsx scripts/config.test.ts && tsx scripts/pg-tools.test.ts && tsx scripts/keychain.test.ts",
+    "test:e2e": "tsx scripts/e2e.test.ts",
+    "build": "tsc && node scripts/postbuild.mjs",
+    "prerelease": "node scripts/prerelease.mjs",
+    "release": "release-it --ci"
+  },
+  "dependencies": {
+    "@clack/prompts": "^0.9",
+    "@napi-rs/keyring": "^1.3.0",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@release-it/conventional-changelog": "^10.0.6",
+    "@types/node": "^25.5.0",
+    "@types/pg": "^8.11.10",
+    "release-it": "^19.2.4",
+    "tsx": "^4.21.0",
+    "typescript": "^5.7.0"
+  }
+}

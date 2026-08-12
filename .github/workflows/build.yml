@@ -1,0 +1,45 @@
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Unit tests only: the e2e suite needs a live PostgreSQL server.
+      - run: pnpm test
+
+      - run: pnpm run build
+
+      - name: Push dist to release branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          # Create an orphan branch with only the files needed to run
+          git checkout --orphan release-tmp
+          git reset
+
+          # Stage only what's needed at runtime
+          git add -f dist/ package.json pnpm-lock.yaml pnpm-workspace.yaml
+          git commit -m "Build from ${GITHUB_SHA::7}"
+
+          # Force-push to the release branch
+          git push origin HEAD:release --force
